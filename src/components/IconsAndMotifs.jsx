@@ -9,29 +9,31 @@ export function RikoBrandLogo({ darkText = true }) {
   return (
     <a
       href="#top"
-      className="group inline-flex items-center gap-3 rounded-full py-1 pr-2 focus-visible:outline-[#C9A24B]"
+      className="brand-logo"
       aria-label="RIKO Labs and Research Private Limited — Home"
     >
-      <span className="relative flex h-11 w-11 shrink-0 items-center justify-center overflow-hidden rounded-full border-2 border-[#C9A24B]/70 bg-white shadow-sm transition-transform duration-200 group-hover:scale-105">
+      <span className="brand-logo__crest">
         <img
           src="/images/riko-logo.jpg"
           alt="RIKO Labs and Research Private Limited crest"
-          className="h-full w-full scale-[1.18] object-cover"
           width="44"
           height="44"
         />
       </span>
-      <span className="flex flex-col leading-tight">
+      <span className="brand-logo__text">
         <span
-          className={`font-display text-lg font-bold tracking-tight ${
-            darkText ? 'text-[#0B3A75]' : 'text-white'
+          className={`brand-logo__title ${
+            darkText ? 'brand-logo__title--dark' : 'brand-logo__title--light'
           }`}
         >
-          RIKO <span className={darkText ? 'text-[#9B7420]' : 'text-[#E6CF8E]'}>Labs</span>
+          RIKO{' '}
+          <span className={darkText ? 'brand-logo__accent--dark' : 'brand-logo__accent--light'}>
+            Labs
+          </span>
         </span>
         <span
-          className={`text-[11px] font-medium tracking-wide ${
-            darkText ? 'text-[#5B6B80]' : 'text-white/75'
+          className={`brand-logo__sub ${
+            darkText ? 'brand-logo__sub--dark' : 'brand-logo__sub--light'
           }`}
         >
           &amp; Research Pvt. Ltd.
@@ -45,7 +47,7 @@ export function RikoBrandLogo({ darkText = true }) {
  * THIN-LINE SVG ICONS (1.5px stroke, Gestalt similarity across all cards)
  * ============================================================================ */
 
-export function ArrowRightIcon({ className = 'h-4 w-4' }) {
+export function ArrowRightIcon({ className = '', style }) {
   return (
     <svg
       viewBox="0 0 24 24"
@@ -55,6 +57,7 @@ export function ArrowRightIcon({ className = 'h-4 w-4' }) {
       strokeLinecap="round"
       strokeLinejoin="round"
       className={className}
+      style={style}
       aria-hidden="true"
     >
       <path d="M5 12h14" />
@@ -63,7 +66,7 @@ export function ArrowRightIcon({ className = 'h-4 w-4' }) {
   );
 }
 
-export function InnovationIcon({ className = 'h-6 w-6' }) {
+export function InnovationIcon({ className = '', style }) {
   return (
     <svg
       viewBox="0 0 24 24"
@@ -73,6 +76,7 @@ export function InnovationIcon({ className = 'h-6 w-6' }) {
       strokeLinecap="round"
       strokeLinejoin="round"
       className={className}
+      style={style}
       aria-hidden="true"
     >
       <path d="M9 3h6" />
@@ -82,7 +86,7 @@ export function InnovationIcon({ className = 'h-6 w-6' }) {
   );
 }
 
-export function QualityIcon({ className = 'h-6 w-6' }) {
+export function QualityIcon({ className = '', style }) {
   return (
     <svg
       viewBox="0 0 24 24"
@@ -92,6 +96,7 @@ export function QualityIcon({ className = 'h-6 w-6' }) {
       strokeLinecap="round"
       strokeLinejoin="round"
       className={className}
+      style={style}
       aria-hidden="true"
     >
       <path d="M12 3 4.5 6.2v5.4c0 4.6 3.2 8.7 7.5 9.9 4.3-1.2 7.5-5.3 7.5-9.9V6.2L12 3Z" />
@@ -100,7 +105,7 @@ export function QualityIcon({ className = 'h-6 w-6' }) {
   );
 }
 
-export function TrustIcon({ className = 'h-6 w-6' }) {
+export function TrustIcon({ className = '', style }) {
   return (
     <svg
       viewBox="0 0 24 24"
@@ -110,6 +115,7 @@ export function TrustIcon({ className = 'h-6 w-6' }) {
       strokeLinecap="round"
       strokeLinejoin="round"
       className={className}
+      style={style}
       aria-hidden="true"
     >
       <circle cx="12" cy="12" r="2.2" />
@@ -123,7 +129,7 @@ export function TrustIcon({ className = 'h-6 w-6' }) {
   );
 }
 
-export function HumanityIcon({ className = 'h-6 w-6' }) {
+export function HumanityIcon({ className = '', style }) {
   return (
     <svg
       viewBox="0 0 24 24"
@@ -133,6 +139,7 @@ export function HumanityIcon({ className = 'h-6 w-6' }) {
       strokeLinecap="round"
       strokeLinejoin="round"
       className={className}
+      style={style}
       aria-hidden="true"
     >
       <path d="M12 20.5s-7-4.4-7-10.2A4.3 4.3 0 0 1 9.3 6c1.2 0 2.1.6 2.7 1.4.6-.8 1.5-1.4 2.7-1.4A4.3 4.3 0 0 1 19 10.3c0 5.8-7 10.2-7 10.2Z" />
@@ -142,7 +149,7 @@ export function HumanityIcon({ className = 'h-6 w-6' }) {
   );
 }
 
-export function MapPinIcon({ className = 'h-5 w-5' }) {
+export function MapPinIcon({ className = '', style }) {
   return (
     <svg
       viewBox="0 0 24 24"
@@ -152,6 +159,7 @@ export function MapPinIcon({ className = 'h-5 w-5' }) {
       strokeLinecap="round"
       strokeLinejoin="round"
       className={className}
+      style={style}
       aria-hidden="true"
     >
       <path d="M12 21s-6-5.7-6-10.5a6 6 0 1 1 12 0C18 15.3 12 21 12 21Z" />
@@ -160,7 +168,7 @@ export function MapPinIcon({ className = 'h-5 w-5' }) {
   );
 }
 
-export function MailIcon({ className = 'h-5 w-5' }) {
+export function MailIcon({ className = '', style }) {
   return (
     <svg
       viewBox="0 0 24 24"
@@ -170,6 +178,7 @@ export function MailIcon({ className = 'h-5 w-5' }) {
       strokeLinecap="round"
       strokeLinejoin="round"
       className={className}
+      style={style}
       aria-hidden="true"
     >
       <rect x="3" y="5" width="18" height="14" rx="3" />
@@ -178,7 +187,7 @@ export function MailIcon({ className = 'h-5 w-5' }) {
   );
 }
 
-export function PhoneIcon({ className = 'h-5 w-5' }) {
+export function PhoneIcon({ className = '', style }) {
   return (
     <svg
       viewBox="0 0 24 24"
@@ -188,6 +197,7 @@ export function PhoneIcon({ className = 'h-5 w-5' }) {
       strokeLinecap="round"
       strokeLinejoin="round"
       className={className}
+      style={style}
       aria-hidden="true"
     >
       <path d="M6.6 3.8h3.1l1.4 4.2-2.1 1.6a13 13 0 0 0 5.4 5.4l1.6-2.1 4.2 1.4v3.1a2 2 0 0 1-2.2 2A15.5 15.5 0 0 1 4.6 6a2 2 0 0 1 2-2.2Z" />
@@ -195,7 +205,7 @@ export function PhoneIcon({ className = 'h-5 w-5' }) {
   );
 }
 
-export function MenuIcon({ className = 'h-6 w-6' }) {
+export function MenuIcon({ className = '', style }) {
   return (
     <svg
       viewBox="0 0 24 24"
@@ -204,6 +214,7 @@ export function MenuIcon({ className = 'h-6 w-6' }) {
       strokeWidth="1.8"
       strokeLinecap="round"
       className={className}
+      style={style}
       aria-hidden="true"
     >
       <path d="M4 7h16" />
@@ -213,7 +224,7 @@ export function MenuIcon({ className = 'h-6 w-6' }) {
   );
 }
 
-export function CloseIcon({ className = 'h-6 w-6' }) {
+export function CloseIcon({ className = '', style }) {
   return (
     <svg
       viewBox="0 0 24 24"
@@ -222,6 +233,7 @@ export function CloseIcon({ className = 'h-6 w-6' }) {
       strokeWidth="1.8"
       strokeLinecap="round"
       className={className}
+      style={style}
       aria-hidden="true"
     >
       <path d="M6 6l12 12" />
@@ -235,12 +247,13 @@ export function CloseIcon({ className = 'h-6 w-6' }) {
  * Reuses: DNA helix line, molecule line-art, flask icon, thin gold ring/arc
  * ============================================================================ */
 
-export function DnaHelixMotif({ className = '', animated = false }) {
+export function DnaHelixMotif({ className = '', style, animated = false }) {
   return (
     <svg
       viewBox="0 0 220 420"
       fill="none"
       className={className}
+      style={style}
       aria-hidden="true"
     >
       <path
@@ -270,9 +283,9 @@ export function DnaHelixMotif({ className = '', animated = false }) {
   );
 }
 
-export function MoleculeLineArt({ className = '', strokeColor = '#0B3A75', animated = false }) {
+export function MoleculeLineArt({ className = '', style, strokeColor = '#0B3A75', animated = false }) {
   return (
-    <svg viewBox="0 0 260 220" fill="none" className={className} aria-hidden="true">
+    <svg viewBox="0 0 260 220" fill="none" className={className} style={style} aria-hidden="true">
       <g stroke={strokeColor} strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round">
         {/* Hexagonal aromatic ring */}
         <polygon
@@ -297,9 +310,9 @@ export function MoleculeLineArt({ className = '', strokeColor = '#0B3A75', anima
   );
 }
 
-export function FlaskMotif({ className = '' }) {
+export function FlaskMotif({ className = '', style }) {
   return (
-    <svg viewBox="0 0 180 200" fill="none" className={className} aria-hidden="true">
+    <svg viewBox="0 0 180 200" fill="none" className={className} style={style} aria-hidden="true">
       <g stroke="#0B3A75" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
         <path d="M68 24h44" />
         <path d="M76 24v42L36 146a16 16 0 0 0 14.3 23h79.4a16 16 0 0 0 14.3-23L104 66V24" />
@@ -312,9 +325,9 @@ export function FlaskMotif({ className = '' }) {
   );
 }
 
-export function GoldRingMotif({ className = '', strokeColor = '#C9A24B' }) {
+export function GoldRingMotif({ className = '', style, strokeColor = '#C9A24B' }) {
   return (
-    <svg viewBox="0 0 320 320" fill="none" className={className} aria-hidden="true">
+    <svg viewBox="0 0 320 320" fill="none" className={className} style={style} aria-hidden="true">
       <circle cx="160" cy="160" r="142" stroke={strokeColor} strokeWidth="1.5" strokeDasharray="10 8" />
       <path
         d="M36 160 A124 124 0 0 1 258 84"
@@ -328,6 +341,103 @@ export function GoldRingMotif({ className = '', strokeColor = '#C9A24B' }) {
         strokeWidth="1.4"
         strokeLinecap="round"
       />
+    </svg>
+  );
+}
+
+/* ============================================================================
+ * MR PORTAL THIN-LINE ICONS (1.6px stroke)
+ * ============================================================================ */
+
+export function DashboardIcon({ style }) {
+  return (
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" style={style} aria-hidden="true">
+      <rect x="3" y="3" width="7" height="9" rx="2" />
+      <rect x="14" y="3" width="7" height="5" rx="2" />
+      <rect x="14" y="12" width="7" height="9" rx="2" />
+      <rect x="3" y="16" width="7" height="5" rx="2" />
+    </svg>
+  );
+}
+
+export function DoctorIcon({ style }) {
+  return (
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" style={style} aria-hidden="true">
+      <path d="M4.8 2.3A.3.3 0 1 0 5 2H4a2 2 0 0 0-2 2v5a6 6 0 0 0 6 6v0a6 6 0 0 0 6-6V4a2 2 0 0 0-2-2h-1a.2.2 0 1 0 .3.3" />
+      <path d="M8 15v1a6 6 0 0 0 6 6v0a6 6 0 0 0 6-6v-4" />
+      <circle cx="20" cy="10" r="2" />
+    </svg>
+  );
+}
+
+export function ShopIcon({ style }) {
+  return (
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" style={style} aria-hidden="true">
+      <path d="M3 9l2-5h14l2 5" />
+      <path d="M3 9v1a3 3 0 0 0 6 0V9" />
+      <path d="M9 9v1a3 3 0 0 0 6 0V9" />
+      <path d="M15 9v1a3 3 0 0 0 6 0V9" />
+      <path d="M5 13v7a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-7" />
+    </svg>
+  );
+}
+
+export function CalendarCheckIcon({ style }) {
+  return (
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" style={style} aria-hidden="true">
+      <rect x="3" y="4" width="18" height="18" rx="3" />
+      <path d="M16 2v4" />
+      <path d="M8 2v4" />
+      <path d="M3 10h18" />
+      <path d="m9 16 2 2 4-4" />
+    </svg>
+  );
+}
+
+export function ActivityIcon({ style }) {
+  return (
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" style={style} aria-hidden="true">
+      <path d="M12 2v20" />
+      <path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6" />
+    </svg>
+  );
+}
+
+export function HistoryIcon({ style }) {
+  return (
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" style={style} aria-hidden="true">
+      <path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8" />
+      <path d="M3 3v5h5" />
+      <path d="M12 7v5l4 2" />
+    </svg>
+  );
+}
+
+export function UserIcon({ style }) {
+  return (
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" style={style} aria-hidden="true">
+      <circle cx="12" cy="8" r="4" />
+      <path d="M5 20a7 7 0 0 1 14 0" />
+    </svg>
+  );
+}
+
+export function EyeIcon({ style }) {
+  return (
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" style={style} aria-hidden="true">
+      <path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7Z" />
+      <circle cx="12" cy="12" r="3" />
+    </svg>
+  );
+}
+
+export function EyeOffIcon({ style }) {
+  return (
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" style={style} aria-hidden="true">
+      <path d="M9.88 9.88a3 3 0 1 0 4.24 4.24" />
+      <path d="M10.73 5.08A10.43 10.43 0 0 1 12 5c7 0 10 7 10 7a13.16 13.16 0 0 1-1.67 2.68" />
+      <path d="M6.61 6.61A13.526 13.526 0 0 0 2 12s3 7 10 7a9.74 9.74 0 0 0 5.39-1.61" />
+      <line x1="2" y1="2" x2="22" y2="22" />
     </svg>
   );
 }

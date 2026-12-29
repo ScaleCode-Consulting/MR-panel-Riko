@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useCallback, useEffect, useState } from 'react';
 import {
   ArrowRightIcon,
   DnaHelixMotif,
@@ -6,124 +6,399 @@ import {
   MoleculeLineArt,
 } from './IconsAndMotifs';
 
+const SLIDE_DURATION_MS = 6000;
+
+const SLIDES = [
+  {
+    id: 'research',
+    eyebrow: 'Driven by Innovation. Guided by Trust.',
+    headlineLine1: 'Rooted in Research.',
+    headlineLine2Prefix: 'Built for ',
+    headlineAccent: 'Better Health.',
+    subtext:
+      'Where molecules become miracles — advancing modern pharmaceutical formulations to rewrite the future of human healing.',
+    primaryCta: { label: 'Explore Our Story', href: '#about' },
+    secondaryCta: { label: 'Contact Us', href: '#contact' },
+    image: '/images/hero-lab.jpg',
+    imagePositionClass: 'hero-slide-img--right',
+    theme: 'light',
+    badge: {
+      eyebrow: 'Research & Development',
+      title: 'Precision Formulation Lab',
+      detail: 'Advancing Therapies. Elevating Lives.',
+    },
+  },
+  {
+    id: 'innovation',
+    eyebrow: 'Next-Generation Therapeutics',
+    headlineLine1: 'Reimagining Cure',
+    headlineLine2Prefix: 'Through ',
+    headlineAccent: 'Innovation.',
+    subtext:
+      'Combining clinical rigor with patient-first formulation science to deliver safer, more effective medicines across India.',
+    primaryCta: { label: 'Explore Innovation', href: '#innovation' },
+    secondaryCta: { label: 'Meet Our Founders', href: '#leadership' },
+    image: '/images/innovation-lab.jpg',
+    imagePositionClass: 'hero-slide-img--center',
+    theme: 'dark',
+    badge: {
+      eyebrow: 'Therapeutic Focus',
+      title: 'Evidence-Led Science',
+      detail: 'Modern delivery & clinical reliability.',
+    },
+  },
+  {
+    id: 'quality',
+    eyebrow: 'Uncompromising Standards',
+    headlineLine1: 'Every Formulation.',
+    headlineLine2Prefix: 'Tested for ',
+    headlineAccent: 'Purity.',
+    subtext:
+      'Strict quality assurance and sterile manufacturing partnerships ensure every dose meets the highest standards of safety and efficacy.',
+    primaryCta: { label: 'Our Quality Promise', href: '#about' },
+    secondaryCta: { label: 'Partner With Us', href: '#contact' },
+    image: '/images/about-research.jpg',
+    imagePositionClass: 'hero-slide-img--center',
+    theme: 'light',
+    badge: {
+      eyebrow: 'Quality Assurance',
+      title: 'Rigorous Batch Testing',
+      detail: 'Consistent safety in every unit.',
+    },
+  },
+  {
+    id: 'foundation',
+    eyebrow: 'NEXT GEN CARE FOUNDATION',
+    headlineLine1: 'Together for Care.',
+    headlineLine2Prefix: 'Healthier ',
+    headlineAccent: 'Communities.',
+    subtext:
+      'Extending preventive health screenings, medical awareness, and essential medicine access to underserved communities across India.',
+    primaryCta: { label: 'Support the Foundation', href: '#donate' },
+    secondaryCta: { label: 'Learn More', href: '#donate' },
+    image: '/images/hero-lab.jpg',
+    imagePositionClass: 'hero-slide-img--offset',
+    theme: 'dark',
+    badge: {
+      eyebrow: 'Social Commitment',
+      title: 'Preventive Care Drives',
+      detail: 'Together for a Better Society.',
+    },
+  },
+  {
+    id: 'careers',
+    eyebrow: 'West Bengal to Pan-India',
+    headlineLine1: '200+ New Roles.',
+    headlineLine2Prefix: 'Building ',
+    headlineAccent: 'Tomorrow.',
+    subtext:
+      'Join a purpose-driven pharmaceutical team expanding from West Bengal across India in R&D, quality assurance, and distribution.',
+    primaryCta: { label: 'Join Our Team', href: '#careers' },
+    secondaryCta: { label: 'Connect With Us', href: '#contact' },
+    image: '/images/innovation-lab.jpg',
+    imagePositionClass: 'hero-slide-img--left',
+    theme: 'dark',
+    badge: {
+      eyebrow: 'Expanding Footprint',
+      title: 'Pan-India Healthcare Access',
+      detail: 'R&D, QA & Field Leadership.',
+    },
+  },
+];
+
+function ChevronIcon({ direction = 'left' }) {
+  return (
+    <svg
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="2"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      width="20"
+      height="20"
+      aria-hidden="true"
+    >
+      {direction === 'left' ? (
+        <path d="M15 18l-6-6 6-6" />
+      ) : (
+        <path d="M9 18l6-6-6-6" />
+      )}
+    </svg>
+  );
+}
+
 /**
- * Hero Section (AgriNova-inspired airy minimal layout)
- * - Visual Hierarchy: Single H1 (64px scale), clear size & weight steps, max 2 font families.
- * - Hick's Law: Maximum 2 buttons visible (1 primary pill + 1 secondary ghost pill).
- * - Fitts's Law: Primary CTA >= 48px height with generous horizontal padding and 16px gap.
- * - Cognitive Load: Headline <= 8 words, subtext under 3 lines at 60-70 characters per line.
+ * Interactive 5-Slide Hero Banner (Pure React + CSS)
  */
 export function HeroSection() {
+  const [activeIndex, setActiveIndex] = useState(0);
+  const [isPaused, setIsPaused] = useState(false);
+
+  const slideCount = SLIDES.length;
+  const activeSlide = SLIDES[activeIndex];
+  const isDark = activeSlide.theme === 'dark';
+
+  const goToNext = useCallback(() => {
+    setActiveIndex((prev) => (prev + 1) % slideCount);
+  }, [slideCount]);
+
+  const goToPrev = useCallback(() => {
+    setActiveIndex((prev) => (prev - 1 + slideCount) % slideCount);
+  }, [slideCount]);
+
+  useEffect(() => {
+    if (isPaused) return undefined;
+    const prefersReducedMotion =
+      typeof window !== 'undefined' &&
+      window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (prefersReducedMotion) return undefined;
+
+    const timer = window.setInterval(goToNext, SLIDE_DURATION_MS);
+    return () => window.clearInterval(timer);
+  }, [isPaused, goToNext, activeIndex]);
+
+  const handleKeyDown = (e) => {
+    if (e.key === 'ArrowRight') {
+      e.preventDefault();
+      goToNext();
+    } else if (e.key === 'ArrowLeft') {
+      e.preventDefault();
+      goToPrev();
+    }
+  };
+
   return (
     <section
       id="top"
-      className="relative overflow-hidden bg-[#FAF8F3] pb-24 pt-12 sm:pb-28 sm:pt-16 lg:pb-36 lg:pt-20"
+      aria-roledescription="carousel"
+      aria-label="RIKO Labs Featured Highlights"
+      onMouseEnter={() => setIsPaused(true)}
+      onMouseLeave={() => setIsPaused(false)}
+      onFocus={() => setIsPaused(true)}
+      onBlur={(e) => {
+        if (!e.currentTarget.contains(e.relatedTarget)) {
+          setIsPaused(false);
+        }
+      }}
+      onKeyDown={handleKeyDown}
+      className={`hero-section ${isDark ? 'hero-section--dark' : 'hero-section--light'}`}
     >
-      {/* Background Editorial Photography anchored on the right with warm off-white fade */}
-      <div className="pointer-events-none absolute inset-0 z-0">
-        <img
-          src="/images/hero-lab.jpg"
-          alt=""
-          className="h-full w-full object-cover object-right opacity-90"
-        />
-        {/* Gradient mask ensures crisp WCAG AA text legibility across mobile and desktop */}
-        <div
-          className="absolute inset-0"
-          style={{
-            background:
-              'linear-gradient(90deg, #FAF8F3 0%, rgba(250,248,243,0.96) 44%, rgba(250,248,243,0.68) 70%, rgba(250,248,243,0.22) 100%)',
-          }}
-        />
-        <div
-          className="absolute inset-x-0 bottom-0 h-28"
-          style={{
-            background: 'linear-gradient(180deg, rgba(250,248,243,0) 0%, #FAF8F3 100%)',
-          }}
-        />
-      </div>
-
-      {/* Subtle Logo Motifs (< 8% opacity): animated self-drawing DNA helix & molecule art */}
-      <div className="pointer-events-none absolute -right-10 top-6 z-0 hidden opacity-[0.075] lg:block">
-        <div className="motif-float">
-          <DnaHelixMotif className="h-[400px] w-[210px]" animated />
-        </div>
-      </div>
-      <div className="pointer-events-none absolute left-[46%] top-10 z-0 hidden opacity-[0.07] xl:block">
-        <div className="motif-float">
-          <MoleculeLineArt className="h-48 w-56" animated />
-        </div>
-      </div>
-      <div className="pointer-events-none absolute -left-24 bottom-8 z-0 opacity-[0.06]">
-        <GoldRingMotif className="h-64 w-64" />
-      </div>
-
-      {/* Foreground Content */}
-      <div className="relative z-10 mx-auto max-w-[1280px] px-4 sm:px-6 lg:px-10">
-        <div className="max-w-[660px]">
-          {/* Eyebrow Tag */}
-          <div className="hero-stagger hero-stagger-1 inline-flex items-center gap-2.5 rounded-full border border-[#0B3A75]/12 bg-[#EAF1FA]/90 px-4 py-2 shadow-xs backdrop-blur-xs">
-            <span className="h-2 w-2 rounded-full bg-[#C9A24B]" aria-hidden="true" />
-            <span className="text-[13px] font-semibold tracking-wide text-[#0B3A75] sm:text-sm">
-              Driven by Innovation. Guided by Trust.
-            </span>
-          </div>
-
-          {/* Primary H1: Two-tone headline with gold accent on "Better Health" */}
-          <h1 className="hero-stagger hero-stagger-2 text-scale-64 mt-6 font-extrabold tracking-tight text-[#12233D]">
-            Rooted in Research.
-            <br />
-            Built for{' '}
-            <span className="relative inline-block text-[#9B7420]">
-              Better Health.
-              <svg
-                viewBox="0 0 260 12"
-                fill="none"
-                className="absolute -bottom-1 left-0 w-full"
-                aria-hidden="true"
-              >
-                <path
-                  d="M2 8.5C68 3 185 2.5 258 7.5"
-                  stroke="#C9A24B"
-                  strokeWidth="3"
-                  strokeLinecap="round"
-                  opacity="0.65"
-                />
-              </svg>
-            </span>
-          </h1>
-
-          {/* Concise Supporting Copy (<= 3 lines, 60-70 ch) */}
-          <p className="hero-stagger hero-stagger-3 text-scale-16 mt-6 max-w-[54ch] text-[#5B6B80] sm:text-lg">
-            Where molecules become miracles. Rewriting the future of human healing.
-          </p>
-
-          {/* Hick's Law: Max 2 actions; Fitts's Law: >= 48px high touch targets */}
-          <div className="hero-stagger hero-stagger-4 mt-8 flex flex-wrap items-center gap-4">
-            <a
-              href="#about"
-              className="btn-riko inline-flex min-h-[50px] items-center justify-center gap-2.5 rounded-full bg-[#0B3A75] px-7 py-3 text-[15px] font-semibold text-white shadow-[0_12px_28px_-8px_rgba(11,58,117,0.45)] hover:bg-[#082A57]"
-            >
-              <span>Explore Our Story</span>
-              <ArrowRightIcon className="btn-arrow h-4 w-4 text-[#E6CF8E]" />
-            </a>
-
-            <a
-              href="#contact"
-              className="btn-riko inline-flex min-h-[50px] items-center justify-center gap-2 rounded-full border border-[#0B3A75]/25 bg-white/85 px-7 py-3 text-[15px] font-semibold text-[#0B3A75] backdrop-blur-xs hover:border-[#C9A24B] hover:bg-white"
-            >
-              <span>Contact Us</span>
-            </a>
-          </div>
-
-          {/* Second Hero Message */}
-          <div className="hero-stagger hero-stagger-5 mt-10 inline-flex items-start gap-3 rounded-2xl border border-[#0B3A75]/10 bg-white/80 px-5 py-3.5 shadow-xs backdrop-blur-md">
-            <span
-              className="mt-1.5 h-2 w-2 shrink-0 rounded-full bg-[#C9A24B]"
+      <div className="hero-bg-layer">
+        {SLIDES.map((slide, idx) => {
+          const active = idx === activeIndex;
+          return (
+            <div
+              key={slide.id}
               aria-hidden="true"
-            />
-            <p className="text-scale-14 font-medium text-[#12233D]">
-              Reimagining Cure Through Innovation. Advancing Therapies. Elevating Lives.
-            </p>
+              className={`hero-slide-bg ${active ? 'is-active' : ''}`}
+            >
+              <img
+                src={slide.image}
+                alt=""
+                className={`hero-slide-img ${slide.imagePositionClass}`}
+              />
+              <div
+                className="hero-gradient"
+                style={{
+                  background:
+                    slide.theme === 'dark'
+                      ? 'linear-gradient(95deg, rgba(8,42,87,0.96) 0%, rgba(11,58,117,0.88) 46%, rgba(8,42,87,0.58) 76%, rgba(8,42,87,0.34) 100%)'
+                      : 'linear-gradient(90deg, #FAF8F3 0%, rgba(250,248,243,0.96) 44%, rgba(250,248,243,0.72) 72%, rgba(250,248,243,0.24) 100%)',
+                }}
+              />
+            </div>
+          );
+        })}
+
+        <div
+          className="hero-bottom-fade"
+          style={{
+            background: isDark
+              ? 'linear-gradient(180deg, rgba(8,42,87,0) 0%, rgba(8,42,87,0.92) 100%)'
+              : 'linear-gradient(180deg, rgba(250,248,243,0) 0%, #FAF8F3 100%)',
+          }}
+        />
+      </div>
+
+      <div
+        className="hero-motif hero-motif--dna"
+        style={{ opacity: isDark ? 0.12 : 0.075 }}
+      >
+        <div className="motif-float">
+          <DnaHelixMotif style={{ height: 400, width: 210 }} animated />
+        </div>
+      </div>
+      <div
+        className="hero-motif hero-motif--molecule"
+        style={{ opacity: isDark ? 0.1 : 0.07 }}
+      >
+        <div className="motif-float">
+          <MoleculeLineArt style={{ height: 192, width: 224 }} animated />
+        </div>
+      </div>
+      <div
+        className="hero-motif hero-motif--ring"
+        style={{ opacity: isDark ? 0.1 : 0.06 }}
+      >
+        <GoldRingMotif style={{ height: 256, width: 256 }} />
+      </div>
+
+      <div className="container-riko hero-foreground">
+        <div className="hero-grid">
+          <div key={activeSlide.id} className="hero-copy-col">
+            <div className="hero-copy-inner">
+              <div
+                className={`hero-stagger hero-stagger-1 hero-eyebrow ${
+                  isDark ? 'hero-eyebrow--dark' : ''
+                }`}
+              >
+                <span className="gold-dot gold-dot--md" aria-hidden="true" />
+                <span>{activeSlide.eyebrow}</span>
+              </div>
+
+              <h1
+                className={`hero-stagger hero-stagger-2 text-scale-64 hero-h1 ${
+                  isDark ? 'hero-h1--dark' : ''
+                }`}
+              >
+                {activeSlide.headlineLine1}
+                <br />
+                {activeSlide.headlineLine2Prefix}
+                <span className={`hero-accent ${isDark ? 'hero-accent--dark' : ''}`}>
+                  {activeSlide.headlineAccent}
+                  <svg
+                    viewBox="0 0 260 12"
+                    fill="none"
+                    className="hero-accent-underline"
+                    aria-hidden="true"
+                  >
+                    <path
+                      d="M2 8.5C68 3 185 2.5 258 7.5"
+                      stroke="#C9A24B"
+                      strokeWidth="3"
+                      strokeLinecap="round"
+                      opacity="0.75"
+                    />
+                  </svg>
+                </span>
+              </h1>
+
+              <p
+                className={`hero-stagger hero-stagger-3 text-scale-16 hero-subtext ${
+                  isDark ? 'hero-subtext--dark' : ''
+                }`}
+              >
+                {activeSlide.subtext}
+              </p>
+
+              <div className="hero-stagger hero-stagger-4 hero-cta-row">
+                <a
+                  href={activeSlide.primaryCta.href}
+                  className={`btn-riko ${isDark ? 'btn-gold' : 'btn-primary'}`}
+                >
+                  <span>{activeSlide.primaryCta.label}</span>
+                  <ArrowRightIcon className="btn-arrow" />
+                </a>
+
+                <a
+                  href={activeSlide.secondaryCta.href}
+                  className={`btn-riko ${
+                    isDark ? 'btn-secondary-dark' : 'btn-secondary-light'
+                  }`}
+                >
+                  <span>{activeSlide.secondaryCta.label}</span>
+                </a>
+              </div>
+            </div>
+          </div>
+
+          <div className="hero-badge-col">
+            <div
+              key={`${activeSlide.id}-badge`}
+              className={`hero-stagger hero-stagger-3 hero-badge-card ${
+                isDark ? 'hero-badge-card--dark' : ''
+              }`}
+            >
+              <div className="hero-badge-top">
+                <span
+                  className={`hero-badge-eyebrow ${
+                    isDark ? 'hero-badge-eyebrow--dark' : ''
+                  }`}
+                >
+                  {activeSlide.badge.eyebrow}
+                </span>
+                <span className="gold-dot gold-dot--md" aria-hidden="true" />
+              </div>
+              <p className="font-display hero-badge-title">{activeSlide.badge.title}</p>
+              <p
+                className={`hero-badge-detail ${
+                  isDark ? 'hero-badge-detail--dark' : ''
+                }`}
+              >
+                {activeSlide.badge.detail}
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <div className={`hero-controls ${isDark ? 'hero-controls--dark' : ''}`}>
+          <div
+            className="hero-tabs"
+            role="tablist"
+            aria-label="Choose banner slide"
+          >
+            {SLIDES.map((slide, idx) => {
+              const selected = idx === activeIndex;
+              return (
+                <button
+                  key={slide.id}
+                  type="button"
+                  role="tab"
+                  aria-selected={selected}
+                  aria-label={`Slide ${idx + 1}: ${slide.eyebrow}`}
+                  onClick={() => setActiveIndex(idx)}
+                  className={`hero-tab-btn ${selected ? 'is-selected' : ''} ${
+                    isDark ? 'hero-tab-btn--dark' : ''
+                  }`}
+                >
+                  {selected && (
+                    <span
+                      key={`${activeIndex}-${isPaused ? 'paused' : 'play'}`}
+                      className={`hero-tab-fill ${
+                        isDark ? 'hero-tab-fill--dark' : ''
+                      } ${isPaused ? '' : 'slide-progress-bar'}`}
+                    />
+                  )}
+                </button>
+              );
+            })}
+            <span
+              className={`hero-slide-counter ${
+                isDark ? 'hero-slide-counter--dark' : ''
+              }`}
+            >
+              0{activeIndex + 1} / 0{slideCount}
+            </span>
+          </div>
+
+          <div className="hero-arrows">
+            <button
+              type="button"
+              onClick={goToPrev}
+              aria-label="Previous slide"
+              className={`hero-arrow-btn ${isDark ? 'hero-arrow-btn--dark' : ''}`}
+            >
+              <ChevronIcon direction="left" />
+            </button>
+            <button
+              type="button"
+              onClick={goToNext}
+              aria-label="Next slide"
+              className={`hero-arrow-btn ${isDark ? 'hero-arrow-btn--dark' : ''}`}
+            >
+              <ChevronIcon direction="right" />
+            </button>
           </div>
         </div>
       </div>

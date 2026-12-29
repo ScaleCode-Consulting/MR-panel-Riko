@@ -21,9 +21,6 @@ const LEADERS = [
 
 /**
  * Leadership Section
- * - Miller's Law: Strictly 2 leadership cards for effortless scanning.
- * - Gestalt Similarity & Proximity: Identical card geometry, portrait placeholders,
- *   and tightly grouped name/title/bio typography.
  */
 export function LeadershipSection() {
   const { ref, isVisible } = useReveal();
@@ -32,75 +29,54 @@ export function LeadershipSection() {
     <section
       id="leadership"
       ref={ref}
-      className={`reveal-section relative overflow-hidden py-16 sm:py-20 lg:py-24 ${
-        isVisible ? 'is-visible' : ''
-      }`}
+      className={`reveal-section leadership-section ${isVisible ? 'is-visible' : ''}`}
     >
-      <div className="mx-auto max-w-[1280px] px-4 sm:px-6 lg:px-10">
-        <div className="mx-auto max-w-[640px] text-center">
-          <p className="text-[13px] font-bold uppercase tracking-[0.14em] text-[#0B3A75]">
-            Leadership
-          </p>
-          <h2 className="text-scale-40 mt-3 font-extrabold tracking-tight text-[#12233D]">
-            Guided by Founders Who Care
-          </h2>
-          <p className="text-scale-16 mx-auto mt-4 max-w-[56ch] text-[#5B6B80]">
+      <div className="container-riko">
+        <div className="section-intro-center" style={{ maxWidth: 640 }}>
+          <p className="section-eyebrow">Leadership</p>
+          <h2 className="text-scale-40 section-title">Guided by Founders Who Care</h2>
+          <p
+            className="text-scale-16 section-intro-copy"
+            style={{ maxWidth: '56ch' }}
+          >
             Two brothers united by scientific discipline and a deep commitment to accessible healthcare across India.
           </p>
         </div>
 
-        {/* 2 Symmetrical Cards */}
-        <div className="mx-auto mt-12 grid max-w-[920px] grid-cols-1 gap-8 md:grid-cols-2">
+        <div className="leadership-grid">
           {LEADERS.map((leader) => (
-            <article
-              key={leader.name}
-              className="riko-card group flex flex-col overflow-hidden p-6 sm:p-8"
-            >
-              {/* Portrait Frame */}
+            <article key={leader.name} className="riko-card leader-card">
               {leader.image ? (
-                <div className="relative aspect-[4/3] w-full overflow-hidden rounded-[20px] border border-[#0B3A75]/10 bg-[#FAF8F3]">
+                <div className="leader-portrait-frame">
                   <img
                     src={leader.image}
                     alt={`${leader.name}, ${leader.role}`}
                     loading="lazy"
-                    className="h-full w-full object-cover object-center transition-transform duration-300 group-hover:scale-105"
+                    className="leader-portrait-img"
                   />
                 </div>
               ) : (
                 <div
-                  className="relative flex aspect-[4/3] w-full items-center justify-center overflow-hidden rounded-[20px] border border-[#0B3A75]/10 bg-gradient-to-br from-[#EAF1FA] via-[#F4F7FB] to-[#FAF8F3]"
+                  className="leader-portrait-frame leader-portrait-frame--placeholder"
                   role="img"
                   aria-label={`Portrait placeholder for ${leader.name}, ${leader.role}`}
                 >
-                  <div className="pointer-events-none absolute -right-10 -bottom-10 opacity-20">
-                    <GoldRingMotif className="h-44 w-44" />
+                  <div
+                    className="motif-bg"
+                    style={{ right: -40, bottom: -40, opacity: 0.2 }}
+                  >
+                    <GoldRingMotif style={{ width: 176, height: 176 }} />
                   </div>
-
-                  <div className="relative flex flex-col items-center gap-3">
-                    {/* Minimal Portrait Silhouette + Monogram */}
-                    <div className="flex h-24 w-24 items-center justify-center rounded-full border-2 border-[#C9A24B]/60 bg-white shadow-sm transition-transform duration-300 group-hover:scale-105">
-                      <span className="font-display text-2xl font-bold text-[#0B3A75]">
-                        {leader.initials}
-                      </span>
-                    </div>
-                    <span className="rounded-full border border-[#0B3A75]/12 bg-white/90 px-3 py-1 text-[11px] font-semibold uppercase tracking-wider text-[#5B6B80]">
-                      Photo Placeholder
-                    </span>
-                  </div>
+                  <span className="font-display" style={{ fontSize: 24, fontWeight: 700, color: 'var(--color-navy-primary)' }}>
+                    {leader.initials}
+                  </span>
                 </div>
               )}
 
-              {/* Leader Details */}
-              <div className="mt-6">
-                <h3 className="font-display text-scale-28 font-bold tracking-tight text-[#12233D]">
-                  {leader.name}
-                </h3>
-                <p className="mt-1 text-sm font-semibold text-[#9B7420]">
-                  {leader.role}
-                </p>
-                <p className="mt-3 max-w-[48ch] text-[15px] leading-relaxed text-[#5B6B80]">
-                  {leader.focus}
-                </p>
+              <div>
+                <h3 className="font-display text-scale-28 leader-name">{leader.name}</h3>
+                <p className="leader-role">{leader.role}</p>
+                <p className="leader-focus">{leader.focus}</p>
               </div>
             </article>
           ))}

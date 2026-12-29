@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { Navbar } from './components/Navbar';
 import { HeroSection } from './components/HeroSection';
 import { PillarCard } from './components/PillarCard';
@@ -10,77 +10,69 @@ import { SocialCommitmentSection } from './components/SocialCommitmentSection';
 import { LeadershipSection } from './components/LeadershipSection';
 import { ContactSection } from './components/ContactSection';
 import { Footer } from './components/Footer';
-import { CareersModal, DonateModal, MrLoginModal } from './components/Modals';
+import { CareersModal, DonateModal } from './components/Modals';
+import { MrPortal } from './components/mr/MrPortal';
+
+const isMrHash = () =>
+  typeof window !== 'undefined' &&
+  (window.location.hash === '#/mr' || window.location.hash === '#mr');
 
 /**
- * RIKO Labs and Research Private Limited — Public Customer Panel
- *
- * Page Structure (11 anchored sections):
- *  1. Sticky Header (Navbar)
- *  2. Hero Section
- *  3. Floating Pillar Card (overlapping hero bottom)
- *  4. About / The RIKO Story
- *  5. Dark Rounded Impact Stats Band
- *  6. Innovation
- *  7. Careers
- *  8. Social Commitment & Donate (NEXT GEN CARE FOUNDATION)
- *  9. Leadership (Dr. Rittik Paul & Koushik Paul)
- * 10. Contact
- * 11. Footer
+ * RIKO Labs and Research Private Limited — Public Customer Panel & MR Portal
  */
 export default function App() {
-  const [mrModalOpen, setMrModalOpen] = useState(false);
+  const [mrPortalOpen, setMrPortalOpen] = useState(isMrHash);
   const [donateModalOpen, setDonateModalOpen] = useState(false);
   const [careersModalOpen, setCareersModalOpen] = useState(false);
 
+  useEffect(() => {
+    const onHashChange = () => {
+      setMrPortalOpen(isMrHash());
+    };
+    window.addEventListener('hashchange', onHashChange);
+    return () => window.removeEventListener('hashchange', onHashChange);
+  }, []);
+
+  const openMrPortal = () => {
+    window.location.hash = '#/mr';
+    setMrPortalOpen(true);
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  };
+
+  const closeMrPortal = () => {
+    if (isMrHash()) {
+      window.location.hash = '#top';
+    }
+    setMrPortalOpen(false);
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  };
+
+  if (mrPortalOpen) {
+    return <MrPortal onBackToSite={closeMrPortal} />;
+  }
+
   return (
-    <div className="min-h-screen bg-[#FAF8F3] text-[#5B6B80]">
-      {/* Skip-to-content accessibility link */}
-      <a
-        href="#main-content"
-        className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded-full focus:bg-[#0B3A75] focus:px-5 focus:py-3 focus:text-sm focus:font-semibold focus:text-white"
-      >
+    <div className="app-shell">
+      <a href="#main-content" className="skip-link">
         Skip to main content
       </a>
 
-      {/* 1. Sticky Header */}
-      <Navbar onOpenMrLogin={() => setMrModalOpen(true)} />
+      <Navbar onOpenMrLogin={openMrPortal} />
 
-      {/* Main Content */}
       <main id="main-content">
-        {/* 2. Hero */}
         <HeroSection />
-
-        {/* 3. Floating Pillar Card */}
         <PillarCard />
-
-        {/* 4. About / Story */}
         <AboutSection />
-
-        {/* 5. Stats Band */}
         <StatsBand />
-
-        {/* 6. Innovation */}
         <InnovationSection />
-
-        {/* 7. Careers */}
         <CareersSection onOpenCareers={() => setCareersModalOpen(true)} />
-
-        {/* 8. Social Commitment & Donate */}
         <SocialCommitmentSection onOpenDonate={() => setDonateModalOpen(true)} />
-
-        {/* 9. Leadership */}
         <LeadershipSection />
-
-        {/* 10. Contact */}
         <ContactSection />
       </main>
 
-      {/* 11. Footer */}
-      <Footer onOpenMrLogin={() => setMrModalOpen(true)} />
+      <Footer onOpenMrLogin={openMrPortal} />
 
-      {/* Lightweight Interactive Modals */}
-      {mrModalOpen && <MrLoginModal onClose={() => setMrModalOpen(false)} />}
       {donateModalOpen && <DonateModal onClose={() => setDonateModalOpen(false)} />}
       {careersModalOpen && <CareersModal onClose={() => setCareersModalOpen(false)} />}
     </div>
